@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://bb485642shfir"]
+
+[ext_resource type="Texture2D" uid="uid://bfbi6f8i1p3dh" path="res://Assets/Imagens/bluebird-downflap.png" id="1_cf1la"]
+[ext_resource type="Script" uid="uid://cqjlxvgaurmvr" path="res://scripts/menu_inicial.gd" id="1_d5l37"]
+[ext_resource type="Shader" uid="uid://bau7mfdsf1kvk" path="res://shaders/parallax.gdshader" id="2_23omm"]
+[ext_resource type="Texture2D" uid="uid://cmgv4v72c22ur" path="res://Assets/Imagens/bluebird-midflap.png" id="2_i6auh"]
+[ext_resource type="Texture2D" uid="uid://c8ahh10n8lp72" path="res://Assets/Imagens/bluebird-upflap.png" id="3_5hmyj"]
+[ext_resource type="Texture2D" uid="uid://dsmk0yg243qwn" path="res://Assets/Imagens/background-day.png" id="3_8mewt"]
+[ext_resource type="Texture2D" uid="uid://bm0scvofs4yo8" path="res://Assets/Imagens/base.png" id="4_go3jw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_56w0b"]
+shader = ExtResource("2_23omm")
+shader_parameter/scroll_speed = Vector2(0.2, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t3ad3"]
+shader = ExtResource("2_23omm")
+shader_parameter/scroll_speed = Vector2(0.2, 0)
+
+[sub_resource type="Theme" id="Theme_d5l37"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_23omm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_02fs0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_cf1la")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_i6auh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_5hmyj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Menu inicial" type="Control" unique_id=1601305874]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 288.0
+offset_bottom = 512.0
+script = ExtResource("1_d5l37")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1188912407]
+material = SubResource("ShaderMaterial_56w0b")
+position = Vector2(143, 256)
+texture = ExtResource("3_8mewt")
+
+[node name="chao" type="Sprite2D" parent="." unique_id=1030784660]
+material = SubResource("ShaderMaterial_t3ad3")
+position = Vector2(143.99998, 456)
+scale = Vector2(0.8630953, 1)
+texture = ExtResource("4_go3jw")
+
+[node name="Label" type="Label" parent="." unique_id=1031568368]
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45800003
+anchor_top = 0.078
+anchor_right = 0.45800003
+anchor_bottom = 0.078
+offset_left = -131.904
+offset_top = 24.064
+offset_right = 155.096
+offset_bottom = 72.063995
+theme = SubResource("Theme_d5l37")
+theme_override_colors/font_shadow_color = Color(0.032520976, 0.008546441, 0.004224329, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_23omm")
+text = "FLAPPY BIRD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="start" type="Button" parent="." unique_id=1252773802]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 256.0
+offset_right = 200.0
+offset_bottom = 288.0
+text = "COMEÇAR"
+
+[node name="quit" type="Button" parent="." unique_id=639641427]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 352.0
+offset_right = 200.0
+offset_bottom = 384.0
+text = "SAIR"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1650191772]
+position = Vector2(136, 192.00002)
+scale = Vector2(1.4411764, 1.5)
+sprite_frames = SubResource("SpriteFrames_02fs0")
+autoplay = "default"
+frame_progress = 0.21250354
+
+[node name="sobre button" type="Button" parent="." unique_id=1105830727]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 304.0
+offset_right = 200.0
+offset_bottom = 336.0
+text = "SOBRE"
+
+[node name="SobrePanel" type="Panel" parent="." unique_id=346766598]
+visible = false
+modulate = Color(0.9599507, 0.9599507, 0.9599507, 1)
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 72.0
+offset_right = 280.0
+offset_bottom = 272.0
+
+[node name="Label" type="Label" parent="SobrePanel" unique_id=859663935]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 40.0
+offset_right = 272.0
+offset_bottom = 271.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 11
+text = "Este jogo é uma recriação educacional inspirada em Flappy Bird,
+desenvolvida apenas para fins de estudo e demonstração de habilidades
+em desenvolvimento de jogos.
+
+Todos os direitos do jogo original pertencem aos seus respectivos criadores."
+autowrap_mode = 2
+
+[node name="FecharButton" type="Button" parent="SobrePanel" unique_id=809697985]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 384.0
+offset_right = 192.0
+offset_bottom = 424.0
+text = "VOLTAR"
+
+[node name="Label2" type="Label" parent="SobrePanel" unique_id=1074229512]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 8.0
+offset_right = 216.0
+offset_bottom = 48.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 21
+text = "SOBRE O JOGO"
+
+[connection signal="pressed" from="start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="sobre button" to="." method="_on_sobre_button_pressed"]
+[connection signal="pressed" from="SobrePanel/FecharButton" to="." method="_on_fechar_button_pressed"]

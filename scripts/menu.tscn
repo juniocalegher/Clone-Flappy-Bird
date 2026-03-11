@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://8ucq74mhmkha"]
+
+[ext_resource type="Script" uid="uid://om7g8ocmsfyv" path="res://scripts/menu.gd" id="1_56ptl"]
+[ext_resource type="PackedScene" uid="uid://djt5kxls2pmr4" path="res://cenas/cano.tscn" id="2_vvv8i"]
+[ext_resource type="Shader" uid="uid://bau7mfdsf1kvk" path="res://shaders/parallax.gdshader" id="3_fu2a6"]
+[ext_resource type="Texture2D" uid="uid://dsmk0yg243qwn" path="res://Assets/Imagens/background-day.png" id="3_hidfk"]
+[ext_resource type="Texture2D" uid="uid://bm0scvofs4yo8" path="res://Assets/Imagens/base.png" id="4_fu2a6"]
+[ext_resource type="PackedScene" uid="uid://bor66lssqwvas" path="res://cenas/bird.tscn" id="5_vvv8i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1rdfy"]
+shader = ExtResource("3_fu2a6")
+shader_parameter/scroll_speed = Vector2(0.2, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hidfk"]
+shader = ExtResource("3_fu2a6")
+shader_parameter/scroll_speed = Vector2(0.2, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hidfk"]
+size = Vector2(499, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fu2a6"]
+size = Vector2(500, 38.5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_56ptl"]
+font_size = 32
+shadow_color = Color(0, 0, 0, 0.85882354)
+
+[node name="menu" type="Node2D" unique_id=1285886433]
+script = ExtResource("1_56ptl")
+cano_cena = ExtResource("2_vvv8i")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1782810841]
+material = SubResource("ShaderMaterial_1rdfy")
+position = Vector2(143, 256)
+texture = ExtResource("3_hidfk")
+
+[node name="chao" type="Sprite2D" parent="." unique_id=1863429222]
+material = SubResource("ShaderMaterial_hidfk")
+position = Vector2(123, 463)
+texture = ExtResource("4_fu2a6")
+
+[node name="Area2D" type="Area2D" parent="chao" unique_id=1784887239]
+
+[node name="chao" type="CollisionShape2D" parent="chao/Area2D" unique_id=1445129321]
+position = Vector2(-38, 73)
+shape = SubResource("RectangleShape2D_hidfk")
+
+[node name="Teto" type="CollisionShape2D" parent="chao/Area2D" unique_id=1909270104]
+position = Vector2(13, -475)
+shape = SubResource("RectangleShape2D_fu2a6")
+
+[node name="pontuacao" type="Label" parent="." unique_id=1595911963]
+z_index = 10
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 116.0
+offset_top = 16.0
+offset_right = 156.0
+offset_bottom = 61.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+label_settings = SubResource("LabelSettings_56ptl")
+
+[node name="spawn_cano" type="Timer" parent="." unique_id=91335297]
+wait_time = 2.0
+
+[node name="bird" parent="." unique_id=218446944 instance=ExtResource("5_vvv8i")]
+position = Vector2(41, 205)
+
+[connection signal="body_entered" from="chao/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="spawn_cano" to="." method="_on_spawn_cano_timeout"]

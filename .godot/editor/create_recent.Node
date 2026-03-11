@@ -1,0 +1,14 @@
+ColorRect
+Label
+Button
+Panel
+ColorPickerButton
+Popup
+AnimatedSprite2D
+Control
+Area2D
+StaticBody2D
+CollisionShape2D
+Timer
+Sprite2D
+CharacterBody2D
